@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>URL Shortener</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container">
+    <header>
+      <h1>🔗 Smart URL Shortener</h1>
+      <p class="subtitle">Shorten, retrieve, and redirect with ease</p>
+    </header>
+
+    <main>
+      <!-- Shorten URL -->
+      <section class="card">
+        <h2>Shorten a URL</h2>
+        <input type="text" id="longUrl" placeholder="Enter long URL (https://...)">
+        <select id="technique">
+          <option value="hash">Hash</option>
+          <option value="random">Random</option>
+          <option value="base62">Base62</option>
+        </select>
+        <button onclick="shortenUrl()">Shorten</button>
+        <div id="shortUrlOutput" class="output"></div>
+      </section>
+
+      <!-- Retrieve Original URL -->
+      <section class="card">
+        <h2>Retrieve Original URL</h2>
+        <input type="text" id="shortUrl" placeholder="Enter short code">
+        <button onclick="getOriginalUrl()">Get Original</button>
+        <div id="originalUrlOutput" class="output"></div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Made with ❤️ using FastAPI + SQLite</p>
+    </footer>
+  </div>
+
+  <!-- Warning popup -->
+  <div id="popup" class="popup"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
